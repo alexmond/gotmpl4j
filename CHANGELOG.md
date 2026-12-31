@@ -6,8 +6,19 @@ All notable changes to gotmpl4j are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-31
+
+### Security
+- `gotmpl4j-sprig` now depends on Bouncy Castle (`bcpkix-jdk18on`) 1.87, which fixes the
+  advisories open against earlier versions. Users of the sprig crypto functions get it
+  transitively.
+- Build: Spring Boot parent 4.1.3 (from 4.0.7), which manages httpclient5 5.6.5 and
+  httpcore5 5.4.4. The parent is used only for dependency management; the engine has no
+  Spring dependency.
+
 ### Changed
-- Build: Spring Boot parent 4.0.10 (from 4.0.7), Checkstyle 10.12.4 and spring-javaformat 0.0.48, the versions Spring Boot's own build uses, with small style fixes for its new rules.
+- Build: Checkstyle 10.12.4 and spring-javaformat 0.0.48, the versions Spring Boot's own build
+  uses, with small style fixes for their new rules. No change to the template engine.
 
 ## [1.4.0] - 2026-08-22
 
@@ -230,7 +241,8 @@ First stable release. The public API is frozen under semantic versioning.
   extracted from [jhelm](https://github.com/alexmond/jhelm) into a standalone project, with the
   engine, Sprig, the Spring Boot starter, the conformance tooling, and Maven Central publishing
   established.
-
+[Unreleased]: https://github.com/alexmond/gotmpl4j/compare/1.4.1...HEAD
+[1.4.1]: https://github.com/alexmond/gotmpl4j/compare/1.4.0...1.4.1
 [Unreleased]: https://github.com/alexmond/gotmpl4j/compare/1.4.0...HEAD
 [1.4.0]: https://github.com/alexmond/gotmpl4j/compare/1.3.0...1.4.0
 [1.3.0]: https://github.com/alexmond/gotmpl4j/compare/1.2.2...1.3.0
